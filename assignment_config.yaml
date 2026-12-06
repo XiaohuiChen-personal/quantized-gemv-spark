@@ -1,0 +1,13 @@
+# Course assignment runner (run_assignments.sh): how to build and run this project.
+# folder is relative to this file and holds build.sh and run.sh.
+folder: course
+
+# ./build.sh -> make in the repository root: build/bench, build/test, build/bandwidth
+build: {}
+
+# ./run.sh MODE. Both modes need only a CUDA GPU and the toolkit, no model download.
+# The benchmark on the Qwen3.5-4B matrices (./run.sh bench) needs `make data` first,
+# which downloads the 9.3 GB model (README.md, "Data"), so it is not listed here.
+run:
+  - [test]        # CUDA unit tests (28 721 checks) and the Python quantizer tests
+  - [bandwidth]   # 1 GiB read-only and copy bandwidth reference

@@ -95,6 +95,12 @@ total: 28721 checks passed, 0 failed
 ALL TESTS PASSED
 ```
 
+For the course's assignment runner, `assignment_config.yaml` points at `course/`:
+`course/build.sh` runs `make`, and `course/run.sh test` and `course/run.sh bandwidth` run
+the unit tests and the bandwidth reference, which need no model download.
+`course/run.sh bench` runs one quick pass of the kernel ladder over the exported
+matrices once `make data` has been run (next section).
+
 ## Data
 
 ```bash
@@ -178,6 +184,7 @@ so the scripts also refuse to run while another process holds the GPU.
 | Path | Role |
 | --- | --- |
 | `Makefile` | Builds every program with one `make`; `make test`, `make data` |
+| `assignment_config.yaml`, `course/` | Course assignment runner: `build.sh` (runs `make`) and `run.sh test\|bandwidth\|bench` |
 | `src/kernels.cuh` | The kernels (v0, v1, the `gemv_vec` template and its formats, read and spin kernels) |
 | `src/gemv.cuh` | Launchers, rotating copies, timing, output checks |
 | `src/kernel_sets.cuh`, `src/tuned.h` | Tuning grid, final kernel set and ablation; frozen configurations |
